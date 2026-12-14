@@ -1,0 +1,9 @@
+{
+  "name": "DSPModCompat",
+  "version_number": "0.1.0",
+  "website_url": "",
+  "description": "Compatibility layer for Dyson Sphere Program mods. 戴森球计划模组兼容层。",
+  "dependencies": [
+    "xiaoye97-BepInEx-5.4.17"
+  ]
+}

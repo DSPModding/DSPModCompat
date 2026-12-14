@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="BepInEx.BaseLib" Version="5.4.17" />
+    <Reference Include="Mono.Cecil" HintPath="$(ProfileDir)\BepInEx\core\Mono.Cecil.dll" Condition="Exists('$(ProfileDir)\BepInEx\core\Mono.Cecil.dll')" />
+    <PackageReference Include="Mono.Cecil" Version="0.10.4" Condition="!Exists('$(ProfileDir)\BepInEx\core\Mono.Cecil.dll')" />
+    <InternalsVisibleTo Include="DSPModCompat.Tests" />
+  </ItemGroup>
+</Project>

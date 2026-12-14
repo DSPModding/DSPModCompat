@@ -1,0 +1,9 @@
+bin/
+obj/
+artifacts/
+DefaultPath.props
+.vs/
+.idea/
+*.binlog
+*.user
+.codex/

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\DSPModCompat\DSPModCompat.csproj" />
+    <ProjectReference Include="..\..\DSPModCompat.Preloader\DSPModCompat.Preloader.csproj" />
+    <ProjectReference Include="..\..\DSPModCompat.DspCoreBridge\DSPModCompat.DspCoreBridge.csproj" />
+    <ProjectReference Include="..\..\DSPModCompat.NebulaBridge\DSPModCompat.NebulaBridge.csproj" />
+  </ItemGroup>
+</Project>

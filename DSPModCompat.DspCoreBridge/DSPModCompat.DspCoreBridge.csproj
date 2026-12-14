@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <CoreBin>$(ModSourcesRootDir)\DSPCore\DSPCore\bin</CoreBin>
+    <CorePath>$(CoreBin)\$(Configuration)\DSPCore.dll</CorePath>
+    <CorePath Condition="!Exists('$(CorePath)')">$(CoreBin)\Debug\DSPCore.dll</CorePath>
+    <CorePath Condition="!Exists('$(CorePath)')">$(CoreBin)\Release\DSPCore.dll</CorePath>
+    <DefineConstants Condition="Exists('$(CorePath)')">$(DefineConstants);LOCAL_DSPCORE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DSPModCompat\DSPModCompat.csproj" />
+    <Reference Include="DSPCore" HintPath="$(CorePath)" Private="false" Condition="Exists('$(CorePath)')" />
+    <InternalsVisibleTo Include="DSPModCompat.Tests" />
+  </ItemGroup>
+</Project>
