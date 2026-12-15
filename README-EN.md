@@ -2,7 +2,7 @@
 
 [简体中文](README.md)
 
-DSPModCompat restores two game APIs used by older Dyson Sphere Program mods. It also detects when to repair the recipe cache, forward diagnostics to DSPCore or check a Nebula installation. Install `MengLei-DSPModCompat` with `xiaoye97-BepInEx-5.4.17`. You can keep ModFixerOne and NebulaCompatibilityAssist installed.
+DSPModCompat restores two game APIs used by older Dyson Sphere Program mods. It also detects when to repair the recipe cache, forward diagnostics to DSPCore or check a Nebula installation. Install `DSPModding-DSPModCompat` with `xiaoye97-BepInEx-5.4.17`. You can keep ModFixerOne and NebulaCompatibilityAssist installed.
 
 ## Installation and troubleshooting
 
@@ -19,7 +19,7 @@ Search `BepInEx/LogOutput.log` for `DSPModCompat`. The preloader logs each legac
 
 ## Configuration and coexistence
 
-After the first launch, edit the files under `BepInEx/config/` and restart. In `com.menglei.dsp.modcompat.cfg`, `[Domains]` contains `EnableGameVersionFixes`, `EnableDspCoreBridges` and `EnableNebulaSyncPatches`. Each domain has its own section with individual rule switches. Optional bridge settings appear when the corresponding plugin is detected.
+After the first launch, edit the files under `BepInEx/config/` and restart. In `org.dspmodding.dspmodcompat.cfg`, `[Domains]` contains `EnableGameVersionFixes`, `EnableDspCoreBridges` and `EnableNebulaSyncPatches`. Each domain has its own section with individual rule switches. Optional bridge settings appear when the corresponding plugin is detected.
 
 - `YieldedToExistingMod` means the recipe fix deferred to `starfi5h.plugin.ModFixerOne` or the session check deferred to `NebulaCompatibilityAssist`. Set the corresponding rule under `[ForceTakeover]` to `true` to run alongside the other mod.
 - `RetiredTargetUpgraded` means the target reached the exclusive upper bound. Version limits apply even when forced. LDBTool log forwarding stops at 3.0.4 because only the 3.0.3 message format has been verified.
@@ -27,6 +27,6 @@ After the first launch, edit the files under `BepInEx/config/` and restart. In `
 
 ## Mod authors
 
-The plugin GUID is `com.menglei.dsp.modcompat`. Register a `CompatPatchDescriptor` in the appropriate `ICompatModule.Rules`. `MinTargetVersion` is inclusive. Set `MaxTargetVersionExclusive` to the first release that should run without the bridge. When an upstream change ships, use its published version as the cutoff. See `DSPModCompat.DspCoreBridge/LDBTool/` for a diagnostic bridge with no LDBTool assembly reference.
+The plugin GUID is `org.dspmodding.dspmodcompat`. Register a `CompatPatchDescriptor` in the appropriate `ICompatModule.Rules`. `MinTargetVersion` is inclusive. Set `MaxTargetVersionExclusive` to the first release that should run without the bridge. When an upstream change ships, use its published version as the cutoff. See `DSPModCompat.DspCoreBridge/LDBTool/` for a diagnostic bridge with no LDBTool assembly reference.
 
 On Windows, install a current .NET SDK and .NET Framework 4.7.2 or later. Run `dotnet build DSPModCompat.sln`. The first build restores references from NuGet and the BepInEx feed. To use local assemblies, copy `DefaultPath.props.example` to `DefaultPath.props` and set the profile, game and source directories. See [AGENTS.md](AGENTS.md) for test and packaging commands.

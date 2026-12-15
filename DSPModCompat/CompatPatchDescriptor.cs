@@ -58,8 +58,8 @@ public interface ICompatModule
 
 public static class PluginIds
 {
-    public const string Compat = "com.menglei.dsp.modcompat";
-    public const string Core = "com.menglei.dsp.core";
+    public const string Compat = "org.dspmodding.dspmodcompat";
+    public const string Core = "org.dspmodding.dspcore";
     public const string Nebula = "dsp.nebula-multiplayer";
     public const string NebulaApi = "dsp.nebula-multiplayer-api";
     public const string NebulaAssist = "NebulaCompatibilityAssist";

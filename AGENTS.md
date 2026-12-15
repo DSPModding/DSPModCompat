@@ -1,6 +1,6 @@
 # DSPModCompat 开发指南 / Development guide
 
-`MengLei-DSPModCompat` · `net472` · `DSPModCompat`
+`DSPModding-DSPModCompat` · `net472` · `DSPModCompat`
 
 ## 模块边界 / Module boundaries
 
@@ -8,8 +8,8 @@
   The main DLL is the sole BepInEx plugin. Declare only `SoftDependency` and probe GUIDs via `Chainloader.PluginInfos`. Keep optional assemblies and both bridges out of main DLL references.
 - `GameVersionFix` 的运行时规则放在 `DSPModCompat/GameVersionFixes/`。加载前的成员修复放在 `DSPModCompat.Preloader/`，先检查目标和转发签名，只修改内存程序集。
   Put runtime game fixes in `DSPModCompat/GameVersionFixes/`. Use `DSPModCompat.Preloader/` for in-memory member restoration. Verify old and replacement signatures before injection.
-- `DspCoreBridge` 仅在 `com.menglei.dsp.core` 存在时加载。在 `DSPModCompat.DspCoreBridge/` 按目标模组建目录。保持本地 DLL 和缺少本地构建时的反射路径行为一致。
-  Load `DspCoreBridge` only for `com.menglei.dsp.core`. Group adapters by target under `DSPModCompat.DspCoreBridge/`. Keep the local reference and reflection fallback equivalent.
+- `DspCoreBridge` 仅在 `org.dspmodding.dspcore` 存在时加载。在 `DSPModCompat.DspCoreBridge/` 按目标模组建目录。保持本地 DLL 和缺少本地构建时的反射路径行为一致。
+  Load `DspCoreBridge` only for `org.dspmodding.dspcore`. Group adapters by target under `DSPModCompat.DspCoreBridge/`. Keep the local reference and reflection fallback equivalent.
 - `NebulaSync` 规则放在 `DSPModCompat.NebulaBridge/NebulaSync/`。`dsp.nebula-multiplayer` 或 `dsp.nebula-multiplayer-api` 任一存在即可加载。只装 API 时保留离线行为。
   Load `NebulaSync` for either Nebula GUID. Keep API-only installations offline. Add rules under `DSPModCompat.NebulaBridge/NebulaSync/`.
 - 两个桥接都以 `<程序集名>.Module` 实现 `ICompatModule`。由 `CompatModuleLoader` 从插件同目录加载，禁止声明 `[BepInPlugin]`。

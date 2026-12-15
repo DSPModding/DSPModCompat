@@ -36,7 +36,7 @@ foreach ($name in 'BepInEx','0Harmony','UnityEngine','UnityEngine.CoreModule','D
 [void][Reflection.Assembly]::LoadFrom($game)
 [void][Reflection.Assembly]::LoadFrom($core)
 $plugins = [Collections.Generic.Dictionary[string,Version]]::new()
-$plugins.Add('com.menglei.dsp.core', '0.1.0')
+$plugins.Add('org.dspmodding.dspcore', '0.1.0')
 $plugins.Add('me.xiaoye97.plugin.Dyson.LDBTool', '3.0.3')
 $context = [DSPModCompat.CompatPatchContext]::new($plugins, [Action[string]]{ param($message) Write-Verbose $message })
 try {

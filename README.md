@@ -2,7 +2,7 @@
 
 [English](README-EN.md)
 
-DSPModCompat 给《戴森球计划》的旧模组补回两个游戏接口，并按已安装的模组启用配方修复、DSPCore 诊断和 Nebula 联机检查。只需安装 `MengLei-DSPModCompat` 和 `xiaoye97-BepInEx-5.4.17`。已有 ModFixerOne 或 NebulaCompatibilityAssist 的玩家可以保留原来的安装。
+DSPModCompat 给《戴森球计划》的旧模组补回两个游戏接口，并按已安装的模组启用配方修复、DSPCore 诊断和 Nebula 联机检查。只需安装 `DSPModding-DSPModCompat` 和 `xiaoye97-BepInEx-5.4.17`。已有 ModFixerOne 或 NebulaCompatibilityAssist 的玩家可以保留原来的安装。
 
 ## 安装与排查
 
@@ -19,7 +19,7 @@ DSPModCompat 给《戴森球计划》的旧模组补回两个游戏接口，并�
 
 ## 配置与共存
 
-首次启动后在 `BepInEx/config/` 编辑配置，改完重启。主插件的 `com.menglei.dsp.modcompat.cfg` 在 `[Domains]` 下提供 `EnableGameVersionFixes`、`EnableDspCoreBridges` 和 `EnableNebulaSyncPatches`。各域的配置节按规则 ID 单独开关。可选桥接只在检测到对应插件后生成规则配置。
+首次启动后在 `BepInEx/config/` 编辑配置，改完重启。主插件的 `org.dspmodding.dspmodcompat.cfg` 在 `[Domains]` 下提供 `EnableGameVersionFixes`、`EnableDspCoreBridges` 和 `EnableNebulaSyncPatches`。各域的配置节按规则 ID 单独开关。可选桥接只在检测到对应插件后生成规则配置。
 
 - `YieldedToExistingMod` 表示已由其他模组负责。配方修复默认让位给 `starfi5h.plugin.ModFixerOne`，联机检查让位给 `NebulaCompatibilityAssist`。如需同时运行，可将 `[ForceTakeover]` 下对应规则设为 `true`。
 - `RetiredTargetUpgraded` 表示目标版本已达到这条规则的上限。强制接管也会遵守版本范围。LDBTool 日志转发只核对过 3.0.3，因此从 3.0.4 起暂停转发，等待重新核对格式。
@@ -27,6 +27,6 @@ DSPModCompat 给《戴森球计划》的旧模组补回两个游戏接口，并�
 
 ## 模组作者
 
-主插件 GUID 为 `com.menglei.dsp.modcompat`。在对应模块的 `ICompatModule.Rules` 注册 `CompatPatchDescriptor`。`MinTargetVersion` 包含下界，`MaxTargetVersionExclusive` 填第一个应停用规则的版本。如果上游合并了兼容改动，请按实际发布版本更新上限。`DSPModCompat.DspCoreBridge/LDBTool/` 展示了怎样在不引用第三方 DLL 的情况下接入诊断。
+主插件 GUID 为 `org.dspmodding.dspmodcompat`。在对应模块的 `ICompatModule.Rules` 注册 `CompatPatchDescriptor`。`MinTargetVersion` 包含下界，`MaxTargetVersionExclusive` 填第一个应停用规则的版本。如果上游合并了兼容改动，请按实际发布版本更新上限。`DSPModCompat.DspCoreBridge/LDBTool/` 展示了怎样在不引用第三方 DLL 的情况下接入诊断。
 
 在 Windows 上使用 .NET SDK 和 .NET Framework 4.7.2 或更高版本。运行 `dotnet build DSPModCompat.sln`，首次构建需要从 NuGet 和 BepInEx 源还原引用。若要使用本机程序集，将 `DefaultPath.props.example` 复制为 `DefaultPath.props`，填写模组配置、游戏和源码根目录。测试和打包命令见仓库的 [AGENTS.md](AGENTS.md)。

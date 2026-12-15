@@ -30,7 +30,7 @@ function Assert-Assembly($module, $file) {
     $plugins = @($attributes | Where-Object { $_.AttributeType.FullName -eq 'BepInEx.BepInPlugin' })
     $refs = @($module.AssemblyReferences | ForEach-Object { $_.Name })
     if ($name -eq 'DSPModCompat') {
-        if ($plugins.Count -ne 1 -or $plugins[0].ConstructorArguments[0].Value -cne 'com.menglei.dsp.modcompat' -or
+        if ($plugins.Count -ne 1 -or $plugins[0].ConstructorArguments[0].Value -cne 'org.dspmodding.dspmodcompat' -or
             $plugins[0].ConstructorArguments[1].Value -cne 'DSPModCompat' -or $plugins[0].ConstructorArguments[2].Value -cne $version) {
             throw 'Main BepInPlugin metadata does not match the package'
         }
@@ -54,7 +54,7 @@ function Assert-Assembly($module, $file) {
     }
 }
 
-$path = Join-Path $root "artifacts/thunderstore/MengLei-DSPModCompat-$version.zip"
+$path = Join-Path $root "artifacts/thunderstore/DSPModding-DSPModCompat-$version.zip"
 $archive = [IO.Compression.ZipFile]::OpenRead($path)
 try {
     if ($archive.Entries.Count -ne $files.Count) { throw 'Unexpected ZIP entry count' }

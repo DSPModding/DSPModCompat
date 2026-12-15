@@ -21,7 +21,7 @@ internal static class Program
                 throw new InvalidDataException("Expected DSPModCompat and an x.y.z version in manifest.json");
 
             var folder = Directory.CreateDirectory(Path.Combine("artifacts", "thunderstore"));
-            var output = Path.Combine(folder.FullName, $"MengLei-DSPModCompat-{version}.zip");
+            var output = Path.Combine(folder.FullName, $"DSPModding-DSPModCompat-{version}.zip");
             var temp = output + ".tmp";
             try
             {
