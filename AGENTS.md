@@ -47,3 +47,12 @@ The optional local check uses the stock game, profile BepInEx and NebulaAPI, and
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File tests\verify-local-apis.ps1
 ```
+
+## 发布与雷霆商店授权 / Release and Thunderstore policy
+
+- `DSPModding-DSPModCompat` 每次更新雷霆商店均会触发平台审批，因此商店发版必须谨慎，仅在充分验证的稳定节点合并发布；GitHub（获批 push 后）与群文件/测试包可按需高频更新。
+  Every Thunderstore update for `DSPModding-DSPModCompat` requires platform review, so keep store releases conservative and batched at verified milestones; GitHub (when push is approved) and group/test ZIPs may be updated frequently.
+- **严格的雷霆商店授权边界：** 未经用户针对具体包名与版本号的亲自明确批准，严禁上传或发布到雷霆商店。代码修改、构建、运行 `DSPModCompat.Packaging` 打包、Git 提交/推送或群文件分发均不构成商店发布授权；不得擅自升版或对失败上传盲目重传。鉴权仅使用本机环境变量 `THUNDERSTORE_TOKEN_DSPModding`，不得输出、落盘或提交。
+  **Strict Thunderstore authorization boundary:** never upload or publish to Thunderstore without explicit user approval for the specific package and version. Code edits, builds, packaging via `DSPModCompat.Packaging`, Git commits/pushes, or group/test ZIP distribution never imply store publish permission; do not auto-bump versions or blindly retry failed uploads. Keep credentials strictly in `THUNDERSTORE_TOKEN_DSPModding` and never log, persist, or commit tokens.
+- 未经用户明确批准，不要执行 `git push`。
+  Do not run `git push` unless the user explicitly approves it.
