@@ -17,7 +17,7 @@ if ($manifest.name -cne 'DSPModCompat' -or $version -notmatch '^\d+\.\d+\.\d+$' 
     $manifest.dependencies -isnot [array] -or $manifest.dependencies.Count -ne 1 -or
     $manifest.dependencies[0] -cne 'xiaoye97-BepInEx-5.4.17') { throw 'Invalid manifest name, version or dependencies' }
 
-$files = @{'manifest.json'='manifest.json'; 'README.md'='README.md'; 'icon.png'='icon.png'}
+$files = @{'manifest.json'='manifest.json'; 'README.md'='artifacts/thunderstore/README.md'; 'LICENSE'='LICENSE'; 'icon.png'='icon.png'}
 foreach ($project in 'DSPModCompat.Preloader','DSPModCompat','DSPModCompat.DspCoreBridge','DSPModCompat.NebulaBridge') {
     $folder = if ($project -eq 'DSPModCompat.Preloader') { 'patchers' } else { 'plugins/DSPModCompat' }
     $files["$folder/$project.dll"] = "$project/bin/$Configuration/$project.dll"
@@ -69,7 +69,21 @@ try {
             $expected = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $root $files[$name])).Hash
             if ((Get-FileHash -Algorithm SHA256 -InputStream $memory).Hash -ne $expected) { throw "Stale ZIP entry $name" }
             $memory.Position = 0
-            if ($name -eq 'icon.png') {
+            if ($name -eq 'README.md') {
+                $text = [Text.Encoding]::UTF8.GetString($memory.ToArray())
+                if ($text -match '<!-- thunderstore:|\]\(#' -or ([regex]::Matches($text, '<summary>.+?</summary>')).Count -ne 2) {
+                    throw 'Expected a bilingual store README with absolute section links'
+                }
+                foreach ($source in 'README.md','README-EN.md') {
+                    $lines = Get-Content -Encoding UTF8 -LiteralPath (Join-Path $root $source)
+                    $start = [array]::IndexOf($lines, '<!-- thunderstore:start -->')
+                    $end = [array]::IndexOf($lines, '<!-- thunderstore:end -->')
+                    if ($start -lt 0 -or $end -le $start + 1) { throw "Invalid store section in $source" }
+                    foreach ($line in $lines[($start + 1)..($end - 1)]) {
+                        if ($line -and $line -notmatch '\]\(' -and !$text.Contains($line)) { throw "Stale store text from $source" }
+                    }
+                }
+            } elseif ($name -eq 'icon.png') {
                 $image = [Drawing.Image]::FromStream($memory)
                 try {
                     if ($image.Width -ne 256 -or $image.Height -ne 256 -or $image.RawFormat.Guid -ne [Drawing.Imaging.ImageFormat]::Png.Guid) {
