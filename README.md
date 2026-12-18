@@ -4,6 +4,10 @@
 
 <!-- thunderstore:start -->
 
+> **暂停维护**
+>
+> DSPModCompat 暂停维护，暂不跟进游戏或其他模组的版本更新。下文保留现有版本的功能和使用说明，供参考。
+
 DSPModCompat 给《戴森球计划》的旧模组补回两个游戏接口，并按已安装的模组启用配方修复、DSPCore 诊断和 Nebula 联机检查。只需安装 `DSPModding-DSPModCompat` 和 `xiaoye97-BepInEx-5.4.17`。已有 ModFixerOne 或 NebulaCompatibilityAssist 的玩家可以保留原来的安装。
 
 [模块导航](#模块导航) · [配置与共存](#配置与共存) · [模组作者指南](#模组作者)

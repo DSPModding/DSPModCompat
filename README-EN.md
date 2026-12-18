@@ -4,6 +4,10 @@
 
 <!-- thunderstore:start -->
 
+> **Maintenance paused**
+>
+> Maintenance of DSPModCompat is on hold, including compatibility updates for new versions of the game and other mods. The guide below describes the existing version for reference.
+
 DSPModCompat restores two game APIs used by older Dyson Sphere Program mods. It also detects when to repair the recipe cache, forward diagnostics to DSPCore or check a Nebula installation. Install `DSPModding-DSPModCompat` with `xiaoye97-BepInEx-5.4.17`. You can keep ModFixerOne and NebulaCompatibilityAssist installed.
 
 [Module guide](#module-guide) · [Configuration and coexistence](#configuration-and-coexistence) · [Mod authors](#mod-authors)
